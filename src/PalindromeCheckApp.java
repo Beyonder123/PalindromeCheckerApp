@@ -8,27 +8,22 @@ public class PalindromeCheckApp {
         System.out.print("Enter a string: ");
         String input = scanner.nextLine();
 
-        System.out.println("Choose Strategy:");
-        System.out.println("1. Stack Strategy");
-        System.out.println("2. Deque Strategy");
+        PalindromeStrategy stackStrategy = new StackStrategy();
+        PalindromeStrategy dequeStrategy = new DequeStrategy();
 
-        int choice = scanner.nextInt();
+        long start1 = System.nanoTime();
+        boolean result1 = stackStrategy.checkPalindrome(input);
+        long end1 = System.nanoTime();
 
-        PalindromeStrategy strategy;
+        long start2 = System.nanoTime();
+        boolean result2 = dequeStrategy.checkPalindrome(input);
+        long end2 = System.nanoTime();
 
-        if (choice == 1) {
-            strategy = new StackStrategy();
-        } else {
-            strategy = new DequeStrategy();
-        }
+        System.out.println("Stack Strategy Result: " + result1);
+        System.out.println("Stack Strategy Time (ns): " + (end1 - start1));
 
-        boolean result = strategy.checkPalindrome(input);
-
-        if (result) {
-            System.out.println("The string is a palindrome.");
-        } else {
-            System.out.println("The string is not a palindrome.");
-        }
+        System.out.println("Deque Strategy Result: " + result2);
+        System.out.println("Deque Strategy Time (ns): " + (end2 - start2));
 
         scanner.close();
     }
