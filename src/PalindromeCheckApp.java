@@ -1,33 +1,27 @@
 import java.util.Scanner;
+import java.util.Stack;
 
-public class UseCase4PalindromeCheckerApp {
+public class PalindromeCheckApp {
 
     public static void main(String[] args) {
-
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("=== Palindrome Checker (UC4 - Character Array) ===");
+        System.out.println("=== Palindrome Checker (UC5 - Stack Based) ===");
         System.out.print("Enter a string: ");
-
         String input = scanner.nextLine();
 
-        char[] characters = input.toCharArray();
+        Stack<Character> stack = new Stack<>();
 
-        int start = 0;
-        int end = characters.length - 1;
-
-        boolean isPalindrome = true;
-
-        while (start < end) {
-            if (characters[start] != characters[end]) {
-                isPalindrome = false;
-                break;
-            }
-            start++;
-            end--;
+        for (char c : input.toCharArray()) {
+            stack.push(c);
         }
 
-        if (isPalindrome) {
+        StringBuilder reversed = new StringBuilder();
+        while (!stack.isEmpty()) {
+            reversed.append(stack.pop());
+        }
+
+        if (input.equals(reversed.toString())) {
             System.out.println("Result: The string is a PALINDROME.");
         } else {
             System.out.println("Result: The string is NOT a palindrome.");
